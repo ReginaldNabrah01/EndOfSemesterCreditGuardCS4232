@@ -27,6 +27,24 @@ st.set_page_config(
     layout="centered",
 )
 
+# Clean, easy-to-read font and prevent metric values (like "0 (Non-default)") from being cut off
+st.markdown(
+    """
+    <style>
+        html, body, [class*="css"] {
+            font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+        }
+        [data-testid="stMetricValue"] {
+            font-size: 1.55rem !important;
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: unset !important;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 # Official UCI categorical codes (display label -> integer code expected by the model)
 SEX_OPTIONS = {
     "Male (1)": 1,
@@ -237,7 +255,7 @@ def main():
                 prob_default = result["prob_default"]
                 threshold = result["threshold"]
 
-                col_a, col_b, col_c = st.columns(3)
+                col_a, col_b, col_c = st.columns([1.4, 1, 1])
                 col_a.metric("Predicted Class", f"{pred_class} ({pred_label})")
                 col_b.metric("Default Probability", f"{prob_default:.2%}")
                 col_c.metric("Decision Threshold", f"{threshold:.2%}")
