@@ -1,0 +1,38 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Secrets, credentials, and private files (never commit to public repo)
+.env
+*.env
+*.key
+*.pem
+.streamlit/secrets.toml
+
+# Examination PDF and raw Excel source (keep out of public deployment repo)
+MachineLearning_CS4232_PeterYamak.pdf
+default of credit card clients.xls
+
+# Local submission bundle / zip archives
+FINAL_CS4232_SUBMISSION/
+*.zip
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log

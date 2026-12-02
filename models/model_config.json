@@ -1,0 +1,76 @@
+{
+  "best_model_name": "Gradient Boosting (Tuned)",
+  "target_variable": "default.payment.next.month",
+  "target_classes": {
+    "0": "Non-default",
+    "1": "Default"
+  },
+  "selected_threshold": 0.12,
+  "threshold_selection_criterion": "max_validation_f2",
+  "random_state": 42,
+  "primary_metric": "recall_class_1",
+  "input_features": [
+    "LIMIT_BAL",
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE",
+    "AGE",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "preprocessing": {
+    "cleaning": "Recode undocumented EDUCATION {0, 5, 6} -> 4 (Others) and MARRIAGE {0} -> 3 (Others)",
+    "numerical_scaler": "StandardScaler on 20 numerical and repayment-status features",
+    "categorical_encoder": "OneHotEncoder(handle_unknown='ignore', sparse_output=False) on SEX, EDUCATION, MARRIAGE"
+  },
+  "best_params": {
+    "classifier__subsample": 0.8,
+    "classifier__n_estimators": 100,
+    "classifier__min_samples_leaf": 10,
+    "classifier__max_depth": 4,
+    "classifier__learning_rate": 0.1
+  },
+  "evaluation_reference": {
+    "best_5fold_cv_recall": 0.3823,
+    "validation_threshold_0_50": {
+      "recall": 0.3578,
+      "precision": 0.6667,
+      "f1_score": 0.4657,
+      "f2_score": 0.3943,
+      "roc_auc": 0.7785,
+      "accuracy": 0.8184
+    },
+    "validation_threshold_0_12": {
+      "recall": 0.8452,
+      "precision": 0.3156,
+      "f1_score": 0.4596,
+      "f2_score": 0.6328
+    },
+    "test_threshold_0_12": {
+      "overall_recall": 0.8564,
+      "overall_precision": 0.3172,
+      "overall_f1_score": 0.463,
+      "overall_f2_score": 0.6391,
+      "overall_roc_auc": 0.7831,
+      "male_recall": 0.8527,
+      "female_recall": 0.8595,
+      "recall_difference": 0.0068
+    }
+  }
+}
