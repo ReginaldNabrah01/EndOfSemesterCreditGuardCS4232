@@ -55,14 +55,8 @@ MachineLearningEndOfSem/
 │   ├── preprocessing.py
 │   ├── evaluation.py
 │   ├── train.py
-│   └── day2_experiments.py
-├── reports/
-│   ├── figures/                        # High-resolution PNG charts
-│   ├── screenshots/                    # Manual application & verification screenshots
-│   ├── results/                        # CSV/JSON experimental outputs
-│   └── CS4232_Project_Report_[INDEX]_[FULL_NAME].pdf
-└── presentation/
-    └── CS4232_Showcase_[INDEX]_[FULL_NAME].pptx
+    └── day2_experiments.py
+
 ```
 
 ---
@@ -89,7 +83,7 @@ streamlit run app.py
 
 ## Deploying to Streamlit Community Cloud
 
-1. Push this repository (`app.py`, `requirements.txt`, `models/`, `src/`, `README.md`, `.gitignore`) to a GitHub repository.
-2. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with your GitHub account.
+1. Pushed this repository (`app.py`, `requirements.txt`, `models/`, `src/`, `README.md`, `.gitignore`) to a GitHub repository.
+2. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with my GitHub account.
 3. Click **Create app** -> select your repository, branch (`main`) and main file path `app.py`.
 4. Click **Deploy** and test the generated public URL with sample borrower inputs.
