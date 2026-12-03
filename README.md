@@ -4,6 +4,7 @@
 **Institution:** Academic City University, Faculty of Computational Sciences and Informatics  
 **Course:** CS4232 - Machine Learning (Lecturer: Dr. Peter Yamak)  
 **Client Scenario:** DataHarbor Analytics (Accra-based consulting firm) - FinTech Microfinance Credit Risk Engagement  
+**Live Deployed App:** https://endofsemestercreditguardcs4232-2nicijhda6fv8adkc6mu7k.streamlit.app/  
 
 ---
 
@@ -14,7 +15,7 @@ This repository contains the end-to-end machine learning workflow and deployed *
 - **Learning Type:** Supervised Learning (Binary Classification)
 - **Primary Evaluation Metric:** Recall on the default class (Class 1)
 - **Selected Best Model:** Tuned **Gradient Boosting Classifier** (`n_estimators=100`, `learning_rate=0.1`, `max_depth=4`, `subsample=0.8`, `min_samples_leaf=10`) inside a leakage-free scikit-learn `Pipeline`
-- **Frozen Decision Threshold:** `0.12` (selected strictly on the validation set by maximising F2-score)
+- **Frozen Decision Threshold:** `0.12` (selected strictly on the validation set by maximizing F2-score)
 
 ### Summary of Verified Experimental Results
 
@@ -90,5 +91,5 @@ streamlit run app.py
 
 1. Push this repository (`app.py`, `requirements.txt`, `models/`, `src/`, `README.md`, `.gitignore`) to a GitHub repository.
 2. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with your GitHub account.
-3. Click **Create app** -> select your repository, branch (`main`), and main file path `app.py`.
+3. Click **Create app** -> select your repository, branch (`main`) and main file path `app.py`.
 4. Click **Deploy** and test the generated public URL with sample borrower inputs.

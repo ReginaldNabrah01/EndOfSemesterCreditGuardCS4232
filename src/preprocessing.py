@@ -46,7 +46,7 @@ def clean_undocumented_categories(df):
     """
     df_clean = df.copy()
 
-    # Recode undocumented EDUCATION values 0, 5, and 6 into 4 ('Others')
+    # Recode undocumented EDUCATION values 0, 5 and 6 into 4 ('Others')
     if "EDUCATION" in df_clean.columns:
         df_clean["EDUCATION"] = df_clean["EDUCATION"].replace({0: 4, 5: 4, 6: 4})
 

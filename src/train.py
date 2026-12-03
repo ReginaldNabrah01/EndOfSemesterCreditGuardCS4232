@@ -74,7 +74,7 @@ def generate_eda_artefacts(df):
     plt.savefig(FIGURES_DIR / "eda_numerical_distributions.png", dpi=300, bbox_inches="tight")
     plt.close()
 
-    # 3. Default rates by SEX, EDUCATION, MARRIAGE, and PAY_0
+    # 3. Default rates by SEX, EDUCATION, MARRIAGE and PAY_0
     fig, axes = plt.subplots(2, 2, figsize=(13, 9))
 
     sex_rate = df.groupby("SEX")[TARGET_COL].mean().mul(100)

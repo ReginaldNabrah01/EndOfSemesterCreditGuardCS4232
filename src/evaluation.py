@@ -22,7 +22,7 @@ def plot_confusion_matrix(tn, fp, fn, tp, title, save_path):
     cm = np.array([[tn, fp], [fn, tp]])
     total = cm.sum()
 
-    # Label each square with its name, exact count, and percentage
+    # Label each square with its name, exact count and percentage
     labels = np.array(
         [
             [f"TN\n{tn:,}\n({tn/total:.1%})", f"FP\n{fp:,}\n({fp/total:.1%})"],

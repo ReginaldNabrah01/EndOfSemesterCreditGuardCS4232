@@ -152,7 +152,7 @@ def main():
         "This web application predicts whether a borrower is likely to default on their next monthly "
         "credit payment (0 = Non-default, 1 = Default). It uses my tuned Gradient Boosting pipeline "
         "trained on the UCI Default of Credit Card Clients dataset (30,000 clients) with a decision "
-        "threshold of 0.12 selected on the validation set to prioritise Recall on the default class."
+        "threshold of 0.12 selected on the validation set to prioritize Recall on the default class."
     )
     st.caption(
         "Note: Predictions are intended only as decision support for loan officers and should not be "
@@ -288,7 +288,7 @@ def main():
 
     st.write(
         f"- **Selected Model:** {config['best_model_name']} (5-fold CV Recall: {eval_ref.get('best_5fold_cv_recall', 0):.4f})\n"
-        f"- **Decision Threshold:** {config['selected_threshold']:.2f} (chosen by maximising validation F2-score)\n"
+        f"- **Decision Threshold:** {config['selected_threshold']:.2f} (chosen by maximizing validation F2-score)\n"
         f"- **Validation Performance (Threshold 0.12):** Recall = {val_tun.get('recall', 0):.4f}, Precision = {val_tun.get('precision', 0):.4f}, F2 = {val_tun.get('f2_score', 0):.4f}\n"
         f"- **Untouched Test Performance (Threshold 0.12):** Recall = {test_tun.get('overall_recall', 0):.4f}, ROC-AUC = {test_tun.get('overall_roc_auc', 0):.4f}\n"
         f"- **Gender Fairness Audit (Test Recall):** Male = {test_tun.get('male_recall', 0):.4f}, Female = {test_tun.get('female_recall', 0):.4f} (Difference = {test_tun.get('recall_difference', 0):.4f})\n"
@@ -297,7 +297,7 @@ def main():
     st.write(
         "**Limitations:** This model was trained on historical UCI credit card data from Taiwan (2005) and "
         "would need retraining on local microfinance data before live commercial use. Because the 0.12 "
-        "threshold favours high Recall, Precision is around 32%, so human review is always required."
+        "threshold favours high Recall, Precision is around 32% so human review is always required."
     )
 
 

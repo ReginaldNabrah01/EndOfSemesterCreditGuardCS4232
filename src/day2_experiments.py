@@ -1,7 +1,7 @@
 """Day 2 experiments for CS4232 Track A:
 - Task 3(b): Random Forest & Gradient Boosting with 5-fold Stratified CV
 - Task 3(b): Validation comparison of Logistic Regression, Random Forest, and Gradient Boosting
-- Task 3(d): Decision-threshold tuning (maximising F2-score on validation set)
+- Task 3(d): Decision-threshold tuning (maximizing F2-score on validation set)
 - Task 3(d): Permutation feature importance (top 5 features using recall on validation set)
 - Task 4(a): Learning curve (5-fold Stratified CV on training set using recall)
 - Task 4(b): Gender-based fairness audit with Fairlearn MetricFrame on untouched test set
@@ -71,7 +71,7 @@ def compute_validation_metrics(model, X_val, y_val, threshold=0.5):
 
 
 def tune_ensemble_model(pipeline, param_distributions, X_train, y_train, cv, n_iter=12):
-    """Run RandomizedSearchCV with 5-fold Stratified CV optimising Recall on Class 1."""
+    """Run RandomizedSearchCV with 5-fold Stratified CV optimizing Recall on Class 1."""
     search = RandomizedSearchCV(
         estimator=pipeline,
         param_distributions=param_distributions,
@@ -398,7 +398,7 @@ def main():
     print(f"\nSelected Best Model (Validation Recall): {best_model_name}")
 
     # ------------------------------------------------------------------
-    # TASK 3(d) - A: Decision-Threshold Tuning (Maximise F2 on Validation)
+    # TASK 3(d) - A: Decision-Threshold Tuning (Maximize F2 on Validation)
     # ------------------------------------------------------------------
     print(f"\n[Task 3d] Running Decision-Threshold Tuning on Validation Set for {best_model_name}...")
     y_val_prob = best_model.predict_proba(X_val)[:, 1]
